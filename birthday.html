@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Cutie Pie</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #0d0d0d;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    color: #fff;
+}
+
+/* Start Button */
+#startBtn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px 40px;
+    font-size: 28px;
+    background: linear-gradient(45deg,#ff1493,#ff0,#00e5ff);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #000;
+    font-weight: bold;
+    box-shadow: 0 0 20px #ff1493;
+    animation: glowBtn 2s ease-in-out infinite alternate;
+    z-index: 1000;
+}
+
+@keyframes glowBtn {
+    0% { box-shadow: 0 0 20px #ff1493; }
+    100% { box-shadow: 0 0 50px #ff1493, 0 0 30px #00e5ff; }
+}
+
+#cakeContainer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    z-index: 900;
+}
+
+.cake {
+    width: 200px;
+    height: 100px;
+    background: #ff69b4;
+    border-radius: 0 0 20px 20px;
+    position: relative;
+    margin-top: 20px;
+}
+
+#candles {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+}
+
+.candle {
+    width: 10px;
+    height: 40px;
+    background: #fff;
+    position: relative;
+    border-radius: 2px;
+}
+
+.flame {
+    width: 12px;
+    height: 20px;
+    background: radial-gradient(circle, yellow, orange);
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    animation: flicker 0.3s infinite;
+}
+@keyframes flicker {
+    0% { transform: translateX(-50%) scale(1); opacity: 1; }
+    50% { transform: translateX(-50%) scale(1.2); opacity: 0.8; }
+    100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* Message box */
+#customMessage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    padding: 20px;
+    background: rgba(255, 20, 147, 0.2);
+    border: 2px solid #ff69b4;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #ff1493;
+    display: none;
+    font-size: 20px;
+    line-height: 1.6;
+    z-index: 999;
+}
+
+/* Typing */
+#typedText {
+    white-space: pre-line;
+    text-align: center;
+}
+
+.glowName {
+    color: #ff1493;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ff1493, 0 0 20px #ff69b4, 0 0 30px #ff00ff;
+}
+
+#finalMessage {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 60px;
+    font-weight: bold;
+    color: #ff1493;
+    text-shadow: 0 0 20px #ff1493, 0 0 40px #ff69b4, 0 0 60px #ff00ff;
+    display: none;
+    z-index: 1000;
+}
+
+/* Floating */
+.wish {
+    position: absolute;
+    font-size: 24px;
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ff0, 0 0 20px #ff0;
+    animation: floatWish 5s linear forwards;
+}
+
+@keyframes floatWish {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-600px) rotate(360deg); opacity: 0; }
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(-45deg);
+    animation: floatUp 7s linear infinite;
+}
+.heart:before, .heart:after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+}
+.heart:before { top: -10px; left: 0; }
+.heart:after { top: 0; left: 10px; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<button id="startBtn">🎉 Open Your Birthday Surprise 🎉</button>
+
+<div id="cakeContainer">
+    <div class="cake"></div>
+    <div id="candles"></div>
+</div>
+
+<!-- SoundCloud Player -->
+<div id="soundcloudContainer" style="display:none; position:absolute; top:20px; left:50%; transform:translateX(-50%); z-index:1000;">
+    <iframe width="300" height="166" scrolling="no" frameborder="no"
+        src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/janavi-mate/happy-birthday-song-in-2&auto_play=true">
+    </iframe>
+</div>
+
+<!-- Message -->
+<div id="customMessage"><div id="typedText"></div></div>
+<div id="finalMessage">🎉 Happy Birthday  my cutiepie 💖,
+Today is all about you! 🌸
+I hope your day is filled with love, laughter, and endless smiles 😘.💖🎂</div>
+
+<!-- Soft message music -->
+<audio id="softMusic">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1e1a3cfbaf.mp3?filename=soft-happy-music-11396.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const startBtn = document.getElementById("startBtn");
+const cakeContainer = document.getElementById("cakeContainer");
+const candlesContainer = document.getElementById("candles");
+const soundcloudContainer = document.getElementById("soundcloudContainer");
+const customMessage = document.getElementById("customMessage");
+const typedText = document.getElementById("typedText");
+const finalMessage = document.getElementById("finalMessage");
+const softMusic = document.getElementById("softMusic");
+
+const message = `Happy birthday my tweety 💖
+
+Kiya soch rahi hai 🤔 wish late hogaya?  
+No cutie pie, mene time per wish Kiya hai 😘  
+Kese itna dimag mat lagaye…  
+Ap jab paida hi subah me huyi thi to raat me kese wish kardu? 😘  
+Subha me ayi thi meri zindagi roshan karne ke liye — thank you 😘😘😘😘😘😘😘  
+Mujhe choose karne ke liye thank you…  
+Meri har ghalati per maaf karne ke liye thank you…  
+Kiya kiya likhu samajh nahi araha…  
+nht baate karni hai apse kuch different karne ke chakar me apko itne dino time 
+nhi de payi uske liye really sorry I hope meri aj ki har efforts apke chehre per smile laaye
+nhi ayi chale koi nahi… abhi poora din hai 💕  
+I wish me apko is din samjha pao…  
+Ke what’s your real place in my life…  
+My princess 👑💖`;
+
+function typeMessage(text,i=0){
+    if(i<text.length){
+        typedText.innerHTML += text.charAt(i);
+        setTimeout(()=>typeMessage(text,i+1),30);
+    }
+}
+
+function randomColor() {
+    const colors = ["#ff0","#ff1493","#00e5ff","#39ff14","#ff6f00","#ff69b4","#ffa500"];
+    return colors[Math.floor(Math.random()*colors.length)];
+}
+
+function createFirework(x=null,y=null){
+    if(x===null) x=window.innerWidth/2 + Math.random()*300-150;
+    if(y===null) y=window.innerHeight/2 + Math.random()*200-100;
+    for(let i=0;i<25;i++){
+        let p=document.createElement("div");
+        p.style.width="4px";p.style.height="4px";
+        p.style.background=randomColor();
+        p.style.position="absolute";p.style.left=x+"px";p.style.top=y+"px";
+        let angle=Math.random()*2*Math.PI;
+        let distance=50+Math.random()*50;
+        p.style.transform=`translate(${Math.cos(angle)*distance}px,${Math.sin(angle)*distance}px)`;
+        p.style.borderRadius="50%";
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),1000);
+    }
+}
+
+startBtn.onclick = () => {
+    startBtn.style.display = "none";
+    cakeContainer.style.display = "flex";
+
+    // Add candles
+    for (let i = 0; i < 5; i++) {
+        let candle = document.createElement("div");
+        candle.classList.add("candle");
+        let flame = document.createElement("div");
+        flame.classList.add("flame");
+        candle.appendChild(flame);
+        candlesContainer.appendChild(candle);
+    }
+
+    setTimeout(() => {
+        document.querySelectorAll(".flame").forEach(f => f.style.display = "none");
+
+        // Show SoundCloud player
+        soundcloudContainer.style.display = "block";
+
+        // Initial fireworks
+        for (let i = 0; i < 5; i++) setTimeout(() => createFirework(), i * 300);
+
+        setTimeout(() => {
+            cakeContainer.style.display = "none";
+            customMessage.style.display = "block";
+
+            softMusic.currentTime = 0; 
+            softMusic.play();
+            typeMessage(message);
+
+            // Hold message for 30 seconds before final
+            setTimeout(() => {
+                customMessage.style.display = "none";
+                finalMessage.style.display = "block";
+                setInterval(createFirework, 500);
+            }, 30000); // 30 seconds
+        }, 1000);
+
+    }, 3000);
+}
+</script>
+
+</body>
+</html>
